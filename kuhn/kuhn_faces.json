@@ -1,0 +1,442 @@
+[
+ {
+  "bet": 1.0,
+  "n": 3,
+  "first": 1,
+  "second": 0,
+  "first_pred": 1,
+  "second_pred": 0
+ },
+ {
+  "bet": 1.0,
+  "n": 4,
+  "first": 0,
+  "second": 1,
+  "first_pred": 0,
+  "second_pred": 1
+ },
+ {
+  "bet": 1.0,
+  "n": 5,
+  "first": 3,
+  "second": 1,
+  "first_pred": 3,
+  "second_pred": 1
+ },
+ {
+  "bet": 1.0,
+  "n": 6,
+  "first": 2,
+  "second": 2,
+  "first_pred": 2,
+  "second_pred": 2
+ },
+ {
+  "bet": 1.0,
+  "n": 7,
+  "first": 7,
+  "second": 1,
+  "first_pred": 7,
+  "second_pred": 1
+ },
+ {
+  "bet": 1.0,
+  "n": 8,
+  "first": 4,
+  "second": 2,
+  "first_pred": 4,
+  "second_pred": 2
+ },
+ {
+  "bet": 1.0,
+  "n": 9,
+  "first": 7,
+  "second": 2,
+  "first_pred": 7,
+  "second_pred": 2
+ },
+ {
+  "bet": 1.0,
+  "n": 10,
+  "first": 6,
+  "second": 3,
+  "first_pred": 6,
+  "second_pred": 3
+ },
+ {
+  "bet": 1.0,
+  "n": 11,
+  "first": 9,
+  "second": 3,
+  "first_pred": 9,
+  "second_pred": 3
+ },
+ {
+  "bet": 1.0,
+  "n": 12,
+  "first": 8,
+  "second": 4,
+  "first_pred": 8,
+  "second_pred": 4
+ },
+ {
+  "bet": 1.0,
+  "n": 13,
+  "first": 13,
+  "second": 3,
+  "first_pred": 13,
+  "second_pred": 3
+ },
+ {
+  "bet": 1.0,
+  "n": 14,
+  "first": 10,
+  "second": 4,
+  "first_pred": 10,
+  "second_pred": 4
+ },
+ {
+  "bet": 1.0,
+  "n": 15,
+  "first": 13,
+  "second": 4,
+  "first_pred": 13,
+  "second_pred": 4
+ },
+ {
+  "bet": 1.0,
+  "n": 16,
+  "first": 12,
+  "second": 5,
+  "first_pred": 12,
+  "second_pred": 5
+ },
+ {
+  "bet": 1.0,
+  "n": 17,
+  "first": 15,
+  "second": 5,
+  "first_pred": 15,
+  "second_pred": 5
+ },
+ {
+  "bet": 1.0,
+  "n": 18,
+  "first": 14,
+  "second": 6,
+  "first_pred": 14,
+  "second_pred": 6
+ },
+ {
+  "bet": 1.0,
+  "n": 19,
+  "first": 19,
+  "second": 5,
+  "first_pred": 19,
+  "second_pred": 5
+ },
+ {
+  "bet": 1.0,
+  "n": 20,
+  "first": 16,
+  "second": 6,
+  "first_pred": 16,
+  "second_pred": 6
+ },
+ {
+  "bet": 1.0,
+  "n": 21,
+  "first": 19,
+  "second": 6,
+  "first_pred": 19,
+  "second_pred": 6
+ },
+ {
+  "bet": 1.0,
+  "n": 22,
+  "first": 18,
+  "second": 7,
+  "first_pred": 18,
+  "second_pred": 7
+ },
+ {
+  "bet": 1.0,
+  "n": 23,
+  "first": 21,
+  "second": 7,
+  "first_pred": 21,
+  "second_pred": 7
+ },
+ {
+  "bet": 1.0,
+  "n": 24,
+  "first": 20,
+  "second": 8,
+  "first_pred": 20,
+  "second_pred": 8
+ },
+ {
+  "bet": 1.0,
+  "n": 25,
+  "first": 25,
+  "second": 7,
+  "first_pred": 25,
+  "second_pred": 7
+ },
+ {
+  "bet": 1.0,
+  "n": 26,
+  "first": 22,
+  "second": 8,
+  "first_pred": 22,
+  "second_pred": 8
+ },
+ {
+  "bet": 1.0,
+  "n": 27,
+  "first": 25,
+  "second": 8,
+  "first_pred": 25,
+  "second_pred": 8
+ },
+ {
+  "bet": 1.0,
+  "n": 28,
+  "first": 24,
+  "second": 9,
+  "first_pred": 24,
+  "second_pred": 9
+ },
+ {
+  "bet": 1.0,
+  "n": 29,
+  "first": 27,
+  "second": 9,
+  "first_pred": 27,
+  "second_pred": 9
+ },
+ {
+  "bet": 1.0,
+  "n": 30,
+  "first": 26,
+  "second": 10,
+  "first_pred": 26,
+  "second_pred": 10
+ },
+ {
+  "bet": 0.5,
+  "n": 40,
+  "first": 38,
+  "second": 7,
+  "first_pred": 38,
+  "second_pred": 7
+ },
+ {
+  "bet": 0.5,
+  "n": 41,
+  "first": 37,
+  "second": 8,
+  "first_pred": 37,
+  "second_pred": 8
+ },
+ {
+  "bet": 0.5,
+  "n": 42,
+  "first": 38,
+  "second": 8,
+  "first_pred": 38,
+  "second_pred": 8
+ },
+ {
+  "bet": 0.5,
+  "n": 43,
+  "first": 41,
+  "second": 8,
+  "first_pred": 41,
+  "second_pred": 8
+ },
+ {
+  "bet": 0.5,
+  "n": 44,
+  "first": 40,
+  "second": 9,
+  "first_pred": 40,
+  "second_pred": 9
+ },
+ {
+  "bet": 0.5,
+  "n": 45,
+  "first": 41,
+  "second": 9,
+  "first_pred": 41,
+  "second_pred": 9
+ },
+ {
+  "bet": 0.5,
+  "n": 46,
+  "first": 46,
+  "second": 8,
+  "first_pred": 46,
+  "second_pred": 8
+ },
+ {
+  "bet": 0.5,
+  "n": 47,
+  "first": 43,
+  "second": 9,
+  "first_pred": 43,
+  "second_pred": 9
+ },
+ {
+  "bet": 2.0,
+  "n": 15,
+  "first": 11,
+  "second": 7,
+  "first_pred": 11,
+  "second_pred": 7
+ },
+ {
+  "bet": 2.0,
+  "n": 16,
+  "first": 14,
+  "second": 7,
+  "first_pred": 14,
+  "second_pred": 7
+ },
+ {
+  "bet": 2.0,
+  "n": 17,
+  "first": 13,
+  "second": 8,
+  "first_pred": 13,
+  "second_pred": 8
+ },
+ {
+  "bet": 2.0,
+  "n": 18,
+  "first": 14,
+  "second": 9,
+  "first_pred": 14,
+  "second_pred": 9
+ },
+ {
+  "bet": 2.0,
+  "n": 19,
+  "first": 19,
+  "second": 8,
+  "first_pred": 19,
+  "second_pred": 8
+ },
+ {
+  "bet": 2.0,
+  "n": 20,
+  "first": 16,
+  "second": 9,
+  "first_pred": 16,
+  "second_pred": 9
+ },
+ {
+  "bet": 2.0,
+  "n": 21,
+  "first": 17,
+  "second": 10,
+  "first_pred": 17,
+  "second_pred": 10
+ },
+ {
+  "bet": 2.0,
+  "n": 22,
+  "first": 20,
+  "second": 10,
+  "first_pred": 20,
+  "second_pred": 10
+ },
+ {
+  "bet": 2.0,
+  "n": 23,
+  "first": 19,
+  "second": 11,
+  "first_pred": 19,
+  "second_pred": 11
+ },
+ {
+  "bet": 2.0,
+  "n": 24,
+  "first": 20,
+  "second": 12,
+  "first_pred": 20,
+  "second_pred": 12
+ },
+ {
+  "bet": 2.0,
+  "n": 25,
+  "first": 25,
+  "second": 11,
+  "first_pred": 25,
+  "second_pred": 11
+ },
+ {
+  "bet": 3.0,
+  "n": 15,
+  "first": 11,
+  "second": 8,
+  "first_pred": 11,
+  "second_pred": 8
+ },
+ {
+  "bet": 3.0,
+  "n": 16,
+  "first": 12,
+  "second": 9,
+  "first_pred": 12,
+  "second_pred": 9
+ },
+ {
+  "bet": 3.0,
+  "n": 17,
+  "first": 15,
+  "second": 9,
+  "first_pred": 15,
+  "second_pred": 9
+ },
+ {
+  "bet": 3.0,
+  "n": 18,
+  "first": 14,
+  "second": 10,
+  "first_pred": 14,
+  "second_pred": 10
+ },
+ {
+  "bet": 3.0,
+  "n": 19,
+  "first": 15,
+  "second": 11,
+  "first_pred": 15,
+  "second_pred": 11
+ },
+ {
+  "bet": 3.0,
+  "n": 20,
+  "first": 16,
+  "second": 12,
+  "first_pred": 16,
+  "second_pred": 12
+ },
+ {
+  "bet": 3.0,
+  "n": 21,
+  "first": 21,
+  "second": 11,
+  "first_pred": 21,
+  "second_pred": 11
+ },
+ {
+  "bet": 3.0,
+  "n": 22,
+  "first": 18,
+  "second": 12,
+  "first_pred": 18,
+  "second_pred": 12
+ }
+]

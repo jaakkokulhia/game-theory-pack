@@ -1,0 +1,248 @@
+{
+ "check1": {
+  "R,1,1": [
+   "01"
+  ],
+  "R,1,2": [],
+  "R,1,3": [],
+  "R,1,4": [],
+  "R,2,2": [
+   "002"
+  ],
+  "R,2,3": [],
+  "R,2,4": [],
+  "R,2,5": [],
+  "R,3,3": [
+   "0013"
+  ],
+  "R,3,4": [],
+  "R,3,5": [],
+  "R,3,6": [],
+  "R,4,4": [],
+  "R,4,5": [],
+  "R,4,6": [],
+  "R,4,7": [],
+  "N,1,1": [
+   "01"
+  ],
+  "N,1,2": [],
+  "N,1,3": [],
+  "N,1,4": [],
+  "N,2,2": [],
+  "N,2,3": [],
+  "N,2,4": [],
+  "N,2,5": [],
+  "N,3,3": [],
+  "N,3,4": [],
+  "N,3,5": [],
+  "N,3,6": [],
+  "N,4,4": [],
+  "N,4,5": [],
+  "N,4,6": [],
+  "N,4,7": []
+ },
+ "check2_cases": 80,
+ "ybar_small": {
+  "1": 1,
+  "2": 3,
+  "3": 4,
+  "4": 3,
+  "5": 3,
+  "6": 5,
+  "7": 5,
+  "8": 4,
+  "9": 4,
+  "10": 3,
+  "11": 3,
+  "12": 1,
+  "13": 6,
+  "14": 3,
+  "15": 7,
+  "16": 5,
+  "17": 5,
+  "18": 7,
+  "19": 7,
+  "20": 8,
+  "21": 9,
+  "22": 4,
+  "23": 4,
+  "24": 6,
+  "25": 8
+ },
+ "ybar_max_ratio": 0.8333333333333334,
+ "XDP": 300,
+ "threshold_x": 25,
+ "check5": [
+  {
+   "rule": "R",
+   "x": 1,
+   "y": 1,
+   "equilibria": 5,
+   "symmetric": 1
+  },
+  {
+   "rule": "R",
+   "x": 1,
+   "y": 2,
+   "equilibria": 8,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 2,
+   "y": 2,
+   "equilibria": 9,
+   "symmetric": 1
+  },
+  {
+   "rule": "R",
+   "x": 2,
+   "y": 3,
+   "equilibria": 22,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 3,
+   "y": 3,
+   "equilibria": 17,
+   "symmetric": 1
+  },
+  {
+   "rule": "R",
+   "x": 3,
+   "y": 4,
+   "equilibria": 42,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 4,
+   "y": 4,
+   "equilibria": 34,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 4,
+   "y": 5,
+   "equilibria": 108,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 5,
+   "y": 5,
+   "equilibria": 76,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 5,
+   "y": 6,
+   "equilibria": 248,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 6,
+   "y": 6,
+   "equilibria": 194,
+   "symmetric": 0
+  },
+  {
+   "rule": "R",
+   "x": 6,
+   "y": 7,
+   "equilibria": 646,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 1,
+   "y": 1,
+   "equilibria": 5,
+   "symmetric": 1
+  },
+  {
+   "rule": "N",
+   "x": 1,
+   "y": 2,
+   "equilibria": 10,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 2,
+   "y": 2,
+   "equilibria": 10,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 2,
+   "y": 3,
+   "equilibria": 24,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 3,
+   "y": 3,
+   "equilibria": 24,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 3,
+   "y": 4,
+   "equilibria": 60,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 4,
+   "y": 4,
+   "equilibria": 60,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 4,
+   "y": 5,
+   "equilibria": 144,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 5,
+   "y": 5,
+   "equilibria": 160,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 5,
+   "y": 6,
+   "equilibria": 388,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 6,
+   "y": 6,
+   "equilibria": 418,
+   "symmetric": 0
+  },
+  {
+   "rule": "N",
+   "x": 6,
+   "y": 7,
+   "equilibria": 1086,
+   "symmetric": 0
+  }
+ ],
+ "XALL": 6,
+ "check6_cases": 360,
+ "seconds": 25.9
+}
