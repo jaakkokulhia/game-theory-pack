@@ -1,0 +1,7999 @@
+{
+ "description": "Proposition 11 (prop:exact) of the paper, for the bet 1: strategies, solver records, models and exact\ncertificates for the losses with k equally likely outcomes.\n\nPart 1 (integer programmes). For every case of the proposition the integer programme of the paper is solved\nagain with HiGHS: for the first player the one-hot model over the behavioural options (kuhn.p1_model, objective\nn(n-1)k^2 g, absolute gap 0.5), for the second the model with integer numerators (p2perfect.p2_int_model,\nobjective n(n-1)h, absolute gap 0.5/k). The model is written in MPS format, and the status, objective, dual\nbound, gap, node count and the value of the linear relaxation are recorded with the strategy found, in exact\nfractions. The strategy is evaluated exactly by kuhn.py and by the evaluator of this file, written separately.\n\nPart 2 (certificates). Lower bounds on the losses that hold for every k, checked in exact arithmetic.\n  (a) n = 3. After the dominance steps \"card 1 never calls, card 3 always calls\", with b1, b2, b3 the betting\n      and t2 the calling probabilities and u = b2 + (1-b2) t2,\n          G = n(n-1) g = -2 + min(2 - b3 - u, 1 - 2 b3 + 2u - b2) + min(b1 + b3, 2 b3 - 2 b1).\n      The program checks this identity against the evaluator on every strategy with k <= 8 outcomes, checks the\n      dominance steps by enumerating all strategies with k <= 5 outcomes, and maximises G over all strategies\n      with k <= 30 outcomes by enumeration.\n  (b) n = 4 and 8. For a strategy x of the second player and penalties pen(c, q) on the first player's options,\n      E = sum_c max_q (value of option q with card c against x + pen(c, q)) bounds G(r) + sum pen.r for every\n      strategy r of the first player, since G(r) <= payoff(r, x). CERT_B lists x, pen and E; with\n      b = B(1) + B(2) for n = 8 they give G <= N - 2|b - 3/4|, and for n = 4, with B(1) and B(2),\n      G <= N - 2(B(1) - 1/4), G <= N - 2(1/4 - B(1)) + B(2) and G <= N - B(2).\n  (c) n = 6j+4 in {4, 10, 16, 22}, odd k. With T_c the second player's total betting probability after a check\n      over the cards up to c, a strategy with k outcomes has T_c in Z/k, so T_c != j + 1/2; the least c in\n      [d1, d2-1] with T_c > j + 1/2 (or c = d2 if there is none) is a \"crossing card\" p, and then\n      T_{p-1} <= j + 1/2 - 1/(2k) (if p > d1) and T_p >= j + 1/2 + 1/(2k) (if p < d2). For each p the program\n      gives a strategy x_p of the first player and multipliers l1, l2 >= 0, found by linear programming and\n      checked exactly, such that for every y in [0,1]^(2n)\n          payoff(x_p, y) + l1 (T_{p-1}(y) - j - 1/2) + l2 (j + 1/2 - T_p(y)) >= N,\n      so that on the strategies with crossing card p, H(y) >= payoff(x_p, y) >= N + (l1 + l2)/(2k), and\n      l1 + l2 >= 4j + 1, which gives H - N >= (4j+1)/(2k) = (2n-5)/(6k).\nWrites ../data/prop_exact.json and ../data/prop_exact_models/*.mps.gz (models only when --models is given).\nUsage: python3 prop_exact.py [--no-ip] [--models]   (--no-ip: the certificates only, keeping the stored records of\n       the integer programmes; --models: also write the models)\n",
+ "integer_programmes": {
+  "a": [
+   {
+    "n": 3,
+    "k": 1,
+    "loss_sum": "2/3",
+    "value_per_deal": "-1/6",
+    "guarantee_sum_times_k2": "-1",
+    "bet": [
+     "0",
+     "1",
+     "0"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -1.0,
+     "seconds": 0.006,
+     "dual_bound": -1.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.3333333333333335
+    }
+   },
+   {
+    "n": 3,
+    "k": 2,
+    "loss_sum": "1/6",
+    "value_per_deal": "-1/12",
+    "guarantee_sum_times_k2": "-2",
+    "bet": [
+     "0",
+     "0",
+     "1/2"
+    ],
+    "call": [
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -2.0,
+     "seconds": 0.006,
+     "dual_bound": -2.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -1.333333333333334
+    }
+   },
+   {
+    "n": 3,
+    "k": 4,
+    "loss_sum": "5/48",
+    "value_per_deal": "-7/96",
+    "guarantee_sum_times_k2": "-7",
+    "bet": [
+     "0",
+     "1/4",
+     "0"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -7.000000000000064,
+     "seconds": 0.031,
+     "dual_bound": -7.000000000000064,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.333333333333341
+    }
+   },
+   {
+    "n": 3,
+    "k": 5,
+    "loss_sum": "1/15",
+    "value_per_deal": "-1/15",
+    "guarantee_sum_times_k2": "-10",
+    "bet": [
+     "0",
+     "0",
+     "0"
+    ],
+    "call": [
+     "0",
+     "2/5",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -10.0,
+     "seconds": 0.052,
+     "dual_bound": -10.0,
+     "gap": 0.0,
+     "nodes": 3,
+     "lp_relaxation": -8.333333333333323
+    }
+   },
+   {
+    "n": 3,
+    "k": 7,
+    "loss_sum": "8/147",
+    "value_per_deal": "-19/294",
+    "guarantee_sum_times_k2": "-19",
+    "bet": [
+     "0",
+     "1/7",
+     "0"
+    ],
+    "call": [
+     "0",
+     "2/7",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -19.0,
+     "seconds": 0.127,
+     "dual_bound": -19.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -16.33333333333347
+    }
+   },
+   {
+    "n": 3,
+    "k": 8,
+    "loss_sum": "1/24",
+    "value_per_deal": "-1/16",
+    "guarantee_sum_times_k2": "-24",
+    "bet": [
+     "1/8",
+     "0",
+     "1/2"
+    ],
+    "call": [
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -24.0,
+     "seconds": 0.051,
+     "dual_bound": -24.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -21.33333333333333
+    }
+   },
+   {
+    "n": 3,
+    "k": 10,
+    "loss_sum": "11/300",
+    "value_per_deal": "-37/600",
+    "guarantee_sum_times_k2": "-37",
+    "bet": [
+     "0",
+     "1/10",
+     "0"
+    ],
+    "call": [
+     "0",
+     "3/10",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -36.99999992082503,
+     "seconds": 0.114,
+     "dual_bound": -36.99999992082503,
+     "gap": 0.0,
+     "nodes": 19,
+     "lp_relaxation": -33.33333333333332
+    }
+   },
+   {
+    "n": 3,
+    "k": 11,
+    "loss_sum": "1/33",
+    "value_per_deal": "-2/33",
+    "guarantee_sum_times_k2": "-44",
+    "bet": [
+     "3/11",
+     "0",
+     "9/11"
+    ],
+    "call": [
+     "0",
+     "7/11",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -44.0,
+     "seconds": 0.249,
+     "dual_bound": -44.0,
+     "gap": 0.0,
+     "nodes": 119,
+     "lp_relaxation": -40.33333333333328
+    }
+   },
+   {
+    "n": 3,
+    "k": 13,
+    "loss_sum": "14/507",
+    "value_per_deal": "-61/1014",
+    "guarantee_sum_times_k2": "-61",
+    "bet": [
+     "0",
+     "1/13",
+     "0"
+    ],
+    "call": [
+     "0",
+     "4/13",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -61.0,
+     "seconds": 0.371,
+     "dual_bound": -61.0,
+     "gap": 0.0,
+     "nodes": 19,
+     "lp_relaxation": -56.33333333333333
+    }
+   },
+   {
+    "n": 3,
+    "k": 14,
+    "loss_sum": "1/42",
+    "value_per_deal": "-5/84",
+    "guarantee_sum_times_k2": "-70",
+    "bet": [
+     "0",
+     "0",
+     "1/14"
+    ],
+    "call": [
+     "0",
+     "5/14",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -70.0,
+     "seconds": 0.306,
+     "dual_bound": -70.0,
+     "gap": 0.0,
+     "nodes": 56,
+     "lp_relaxation": -65.33333333333334
+    }
+   },
+   {
+    "n": 3,
+    "k": 16,
+    "loss_sum": "17/768",
+    "value_per_deal": "-91/1536",
+    "guarantee_sum_times_k2": "-91",
+    "bet": [
+     "0",
+     "1/16",
+     "0"
+    ],
+    "call": [
+     "0",
+     "5/16",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -91.0,
+     "seconds": 0.759,
+     "dual_bound": -91.0,
+     "gap": 0.0,
+     "nodes": 324,
+     "lp_relaxation": -85.33333333333334
+    }
+   },
+   {
+    "n": 3,
+    "k": 17,
+    "loss_sum": "1/51",
+    "value_per_deal": "-1/17",
+    "guarantee_sum_times_k2": "-102",
+    "bet": [
+     "0",
+     "0",
+     "1/17"
+    ],
+    "call": [
+     "0",
+     "6/17",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -102.0,
+     "seconds": 0.658,
+     "dual_bound": -102.0,
+     "gap": 0.0,
+     "nodes": 42,
+     "lp_relaxation": -96.33333333333326
+    }
+   },
+   {
+    "n": 3,
+    "k": 19,
+    "loss_sum": "20/1083",
+    "value_per_deal": "-127/2166",
+    "guarantee_sum_times_k2": "-127",
+    "bet": [
+     "0",
+     "1/19",
+     "0"
+    ],
+    "call": [
+     "0",
+     "6/19",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -127.0,
+     "seconds": 1.18,
+     "dual_bound": -127.0,
+     "gap": 0.0,
+     "nodes": 257,
+     "lp_relaxation": -120.3333333333339
+    }
+   },
+   {
+    "n": 3,
+    "k": 20,
+    "loss_sum": "1/60",
+    "value_per_deal": "-7/120",
+    "guarantee_sum_times_k2": "-140",
+    "bet": [
+     "0",
+     "0",
+     "1/20"
+    ],
+    "call": [
+     "0",
+     "7/20",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -139.99999999989328,
+     "seconds": 1.013,
+     "dual_bound": -139.99999999989328,
+     "gap": 0.0,
+     "nodes": 257,
+     "lp_relaxation": -133.33333333333343
+    }
+   },
+   {
+    "n": 3,
+    "k": 22,
+    "loss_sum": "23/1452",
+    "value_per_deal": "-169/2904",
+    "guarantee_sum_times_k2": "-169",
+    "bet": [
+     "0",
+     "1/22",
+     "0"
+    ],
+    "call": [
+     "0",
+     "7/22",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -169.00000000535536,
+     "seconds": 1.048,
+     "dual_bound": -169.00000000535536,
+     "gap": 0.0,
+     "nodes": 345,
+     "lp_relaxation": -161.33333333333354
+    }
+   },
+   {
+    "n": 3,
+    "k": 23,
+    "loss_sum": "1/69",
+    "value_per_deal": "-4/69",
+    "guarantee_sum_times_k2": "-184",
+    "bet": [
+     "5/23",
+     "0",
+     "15/23"
+    ],
+    "call": [
+     "0",
+     "13/23",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -184.00000000000094,
+     "seconds": 0.704,
+     "dual_bound": -184.00000000000094,
+     "gap": 0.0,
+     "nodes": 540,
+     "lp_relaxation": -176.3333333333338
+    }
+   },
+   {
+    "n": 3,
+    "k": 25,
+    "loss_sum": "26/1875",
+    "value_per_deal": "-217/3750",
+    "guarantee_sum_times_k2": "-217",
+    "bet": [
+     "0",
+     "1/25",
+     "0"
+    ],
+    "call": [
+     "0",
+     "8/25",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -217.00000000009885,
+     "seconds": 2.45,
+     "dual_bound": -217.00000000009885,
+     "gap": 0.0,
+     "nodes": 407,
+     "lp_relaxation": -208.33333333333348
+    }
+   },
+   {
+    "n": 3,
+    "k": 26,
+    "loss_sum": "1/78",
+    "value_per_deal": "-3/52",
+    "guarantee_sum_times_k2": "-234",
+    "bet": [
+     "4/13",
+     "0",
+     "12/13"
+    ],
+    "call": [
+     "0",
+     "17/26",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -234.0,
+     "seconds": 3.07,
+     "dual_bound": -234.0,
+     "gap": 0.0,
+     "nodes": 230,
+     "lp_relaxation": -225.3333333333336
+    }
+   },
+   {
+    "n": 3,
+    "k": 28,
+    "loss_sum": "29/2352",
+    "value_per_deal": "-271/4704",
+    "guarantee_sum_times_k2": "-271",
+    "bet": [
+     "0",
+     "1/28",
+     "0"
+    ],
+    "call": [
+     "0",
+     "9/28",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -270.9999999999891,
+     "seconds": 3.923,
+     "dual_bound": -270.9999999999891,
+     "gap": 0.0,
+     "nodes": 430,
+     "lp_relaxation": -261.3333333333268
+    }
+   },
+   {
+    "n": 3,
+    "k": 29,
+    "loss_sum": "1/87",
+    "value_per_deal": "-5/87",
+    "guarantee_sum_times_k2": "-290",
+    "bet": [
+     "0",
+     "0",
+     "1/29"
+    ],
+    "call": [
+     "0",
+     "10/29",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -290.0,
+     "seconds": 1.0,
+     "dual_bound": -290.0,
+     "gap": 0.0,
+     "nodes": 333,
+     "lp_relaxation": -280.33333333333314
+    }
+   }
+  ],
+  "b": [
+   {
+    "n": 4,
+    "k": 1,
+    "loss_sum": "1/2",
+    "value_per_deal": "-1/12",
+    "guarantee_sum_times_k2": "-1",
+    "bet": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.9999999999999998,
+     "seconds": 0.006,
+     "dual_bound": -0.9999999999999998,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 2,
+    "loss_sum": "1/2",
+    "value_per_deal": "-1/12",
+    "guarantee_sum_times_k2": "-4",
+    "bet": [
+     "1/2",
+     "0",
+     "1",
+     "1/2"
+    ],
+    "call": [
+     "0",
+     "1/2",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -4.000000044703481,
+     "seconds": 0.012,
+     "dual_bound": -4.000000044703481,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -1.9999999999999951
+    }
+   },
+   {
+    "n": 4,
+    "k": 3,
+    "loss_sum": "1/6",
+    "value_per_deal": "-1/18",
+    "guarantee_sum_times_k2": "-6",
+    "bet": [
+     "1/3",
+     "0",
+     "0",
+     "1"
+    ],
+    "call": [
+     "0",
+     "1/3",
+     "1",
+     "0"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -6.0,
+     "seconds": 0.008,
+     "dual_bound": -6.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -4.499999999999999
+    }
+   },
+   {
+    "n": 4,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-8",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -8.000000022352754,
+     "seconds": 0.01,
+     "dual_bound": -8.000000022352754,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -8.0
+    }
+   },
+   {
+    "n": 4,
+    "k": 5,
+    "loss_sum": "1/10",
+    "value_per_deal": "-1/20",
+    "guarantee_sum_times_k2": "-15",
+    "bet": [
+     "1/5",
+     "0",
+     "0",
+     "3/5"
+    ],
+    "call": [
+     "0",
+     "2/5",
+     "4/5",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.999999956869365,
+     "seconds": 0.036,
+     "dual_bound": -14.999999956869365,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -12.499999999999986
+    }
+   },
+   {
+    "n": 4,
+    "k": 6,
+    "loss_sum": "1/6",
+    "value_per_deal": "-1/18",
+    "guarantee_sum_times_k2": "-24",
+    "bet": [
+     "1/3",
+     "0",
+     "1/3",
+     "2/3"
+    ],
+    "call": [
+     "0",
+     "1/3",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -24.0,
+     "seconds": 0.041,
+     "dual_bound": -24.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -17.999999999999964
+    }
+   },
+   {
+    "n": 4,
+    "k": 7,
+    "loss_sum": "1/14",
+    "value_per_deal": "-1/21",
+    "guarantee_sum_times_k2": "-28",
+    "bet": [
+     "2/7",
+     "0",
+     "1/7",
+     "5/7"
+    ],
+    "call": [
+     "0",
+     "2/7",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -28.0,
+     "seconds": 0.097,
+     "dual_bound": -28.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -24.500000000000057
+    }
+   },
+   {
+    "n": 4,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-32",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -31.999999999999996,
+     "seconds": 0.053,
+     "dual_bound": -31.999999999999996,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -31.999999999999957
+    }
+   },
+   {
+    "n": 4,
+    "k": 9,
+    "loss_sum": "1/18",
+    "value_per_deal": "-5/108",
+    "guarantee_sum_times_k2": "-45",
+    "bet": [
+     "2/9",
+     "0",
+     "0",
+     "2/3"
+    ],
+    "call": [
+     "0",
+     "2/9",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -44.99999992730692,
+     "seconds": 0.111,
+     "dual_bound": -44.99999992730692,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -40.49999999999993
+    }
+   },
+   {
+    "n": 4,
+    "k": 10,
+    "loss_sum": "1/10",
+    "value_per_deal": "-1/20",
+    "guarantee_sum_times_k2": "-60",
+    "bet": [
+     "3/10",
+     "0",
+     "1/10",
+     "4/5"
+    ],
+    "call": [
+     "0",
+     "3/10",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -60.0,
+     "seconds": 0.22,
+     "dual_bound": -60.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -49.99999999999998
+    }
+   },
+   {
+    "n": 4,
+    "k": 11,
+    "loss_sum": "1/22",
+    "value_per_deal": "-1/22",
+    "guarantee_sum_times_k2": "-66",
+    "bet": [
+     "3/11",
+     "0",
+     "1/11",
+     "8/11"
+    ],
+    "call": [
+     "0",
+     "3/11",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -65.99999981248195,
+     "seconds": 0.185,
+     "dual_bound": -65.99999981248195,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -60.499999999999915
+    }
+   },
+   {
+    "n": 4,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-72",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -71.99999999999993,
+     "seconds": 0.349,
+     "dual_bound": -71.99999999999993,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -72.00000000000027
+    }
+   },
+   {
+    "n": 4,
+    "k": 13,
+    "loss_sum": "1/26",
+    "value_per_deal": "-7/156",
+    "guarantee_sum_times_k2": "-91",
+    "bet": [
+     "3/13",
+     "0",
+     "0",
+     "9/13"
+    ],
+    "call": [
+     "0",
+     "3/13",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -90.99999983427976,
+     "seconds": 0.351,
+     "dual_bound": -90.99999983427976,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -84.49999999999966
+    }
+   },
+   {
+    "n": 4,
+    "k": 14,
+    "loss_sum": "1/14",
+    "value_per_deal": "-1/21",
+    "guarantee_sum_times_k2": "-112",
+    "bet": [
+     "2/7",
+     "0",
+     "1/14",
+     "11/14"
+    ],
+    "call": [
+     "0",
+     "2/7",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -112.0,
+     "seconds": 0.671,
+     "dual_bound": -112.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -97.99999999999892
+    }
+   },
+   {
+    "n": 4,
+    "k": 15,
+    "loss_sum": "1/30",
+    "value_per_deal": "-2/45",
+    "guarantee_sum_times_k2": "-120",
+    "bet": [
+     "4/15",
+     "0",
+     "0",
+     "4/5"
+    ],
+    "call": [
+     "0",
+     "4/15",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -120.0,
+     "seconds": 0.685,
+     "dual_bound": -120.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -112.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-128",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -128.0,
+     "seconds": 0.762,
+     "dual_bound": -128.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -128.00000000000128
+    }
+   },
+   {
+    "n": 4,
+    "k": 17,
+    "loss_sum": "1/34",
+    "value_per_deal": "-3/68",
+    "guarantee_sum_times_k2": "-153",
+    "bet": [
+     "4/17",
+     "0",
+     "0",
+     "12/17"
+    ],
+    "call": [
+     "0",
+     "5/17",
+     "16/17",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -152.9999998516168,
+     "seconds": 0.458,
+     "dual_bound": -152.9999998516168,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -144.5000000000001
+    }
+   },
+   {
+    "n": 4,
+    "k": 18,
+    "loss_sum": "1/18",
+    "value_per_deal": "-5/108",
+    "guarantee_sum_times_k2": "-180",
+    "bet": [
+     "5/18",
+     "0",
+     "1/18",
+     "7/9"
+    ],
+    "call": [
+     "0",
+     "5/18",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -180.0,
+     "seconds": 2.088,
+     "dual_bound": -180.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -161.99999999999994
+    }
+   },
+   {
+    "n": 4,
+    "k": 19,
+    "loss_sum": "1/38",
+    "value_per_deal": "-5/114",
+    "guarantee_sum_times_k2": "-190",
+    "bet": [
+     "5/19",
+     "0",
+     "1/19",
+     "14/19"
+    ],
+    "call": [
+     "0",
+     "5/19",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -189.99999990679825,
+     "seconds": 1.471,
+     "dual_bound": -189.99999990679825,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -180.49999999999972
+    }
+   },
+   {
+    "n": 4,
+    "k": 20,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-200",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -199.99999999999991,
+     "seconds": 0.696,
+     "dual_bound": -199.99999999999991,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -200.00000000000037
+    }
+   },
+   {
+    "n": 4,
+    "k": 21,
+    "loss_sum": "1/42",
+    "value_per_deal": "-11/252",
+    "guarantee_sum_times_k2": "-231",
+    "bet": [
+     "5/21",
+     "0",
+     "0",
+     "5/7"
+    ],
+    "call": [
+     "0",
+     "5/21",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -230.99999989834177,
+     "seconds": 2.954,
+     "dual_bound": -230.99999989834168,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -220.50000000000014
+    }
+   },
+   {
+    "n": 4,
+    "k": 22,
+    "loss_sum": "1/22",
+    "value_per_deal": "-1/22",
+    "guarantee_sum_times_k2": "-264",
+    "bet": [
+     "3/11",
+     "0",
+     "1/22",
+     "17/22"
+    ],
+    "call": [
+     "0",
+     "3/11",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -264.0000000118381,
+     "seconds": 3.266,
+     "dual_bound": -264.000000011838,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -241.99999999999994
+    }
+   },
+   {
+    "n": 4,
+    "k": 23,
+    "loss_sum": "1/46",
+    "value_per_deal": "-1/23",
+    "guarantee_sum_times_k2": "-276",
+    "bet": [
+     "6/23",
+     "0",
+     "1/23",
+     "17/23"
+    ],
+    "call": [
+     "0",
+     "6/23",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -276.0,
+     "seconds": 3.428,
+     "dual_bound": -276.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -264.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 24,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "guarantee_sum_times_k2": "-288",
+    "bet": [
+     "1/4",
+     "0",
+     "0",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "1/4",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -288.0,
+     "seconds": 4.244,
+     "dual_bound": -288.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -288.000000000001
+    }
+   },
+   {
+    "n": 8,
+    "k": 1,
+    "loss_sum": "1/2",
+    "value_per_deal": "-1/14",
+    "guarantee_sum_times_k2": "-4",
+    "bet": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "call": [
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -4.000000016866694,
+     "seconds": 0.011,
+     "dual_bound": -4.000000016866695,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -3.5
+    }
+   },
+   {
+    "n": 8,
+    "k": 2,
+    "loss_sum": "1/2",
+    "value_per_deal": "-1/14",
+    "guarantee_sum_times_k2": "-16",
+    "bet": [
+     "1/2",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/2",
+     "1/2",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -16.0,
+     "seconds": 0.027,
+     "dual_bound": -16.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -13.999999999999991
+    }
+   },
+   {
+    "n": 8,
+    "k": 3,
+    "loss_sum": "1/6",
+    "value_per_deal": "-11/168",
+    "guarantee_sum_times_k2": "-33",
+    "bet": [
+     "2/3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "1/3",
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -33.0,
+     "seconds": 0.068,
+     "dual_bound": -33.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -31.500000000000085
+    }
+   },
+   {
+    "n": 8,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-1/16",
+    "guarantee_sum_times_k2": "-56",
+    "bet": [
+     "3/4",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1/4"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/2",
+     "1/4",
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -56.0,
+     "seconds": 0.1,
+     "dual_bound": -56.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -55.999999999999794
+    }
+   },
+   {
+    "n": 8,
+    "k": 5,
+    "loss_sum": "1/10",
+    "value_per_deal": "-9/140",
+    "guarantee_sum_times_k2": "-90",
+    "bet": [
+     "3/5",
+     "1/5",
+     "0",
+     "0",
+     "0",
+     "4/5",
+     "1",
+     "3/5"
+    ],
+    "call": [
+     "0",
+     "0",
+     "2/5",
+     "2/5",
+     "1",
+     "1",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -90.00000003374339,
+     "seconds": 0.358,
+     "dual_bound": -90.0,
+     "gap": 3.749265587944618e-10,
+     "nodes": 1,
+     "lp_relaxation": -87.4999999999998
+    }
+   },
+   {
+    "n": 8,
+    "k": 6,
+    "loss_sum": "1/6",
+    "value_per_deal": "-11/168",
+    "guarantee_sum_times_k2": "-132",
+    "bet": [
+     "1/2",
+     "1/6",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    "call": [
+     "0",
+     "0",
+     "5/6",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -132.0,
+     "seconds": 0.59,
+     "dual_bound": -132.0,
+     "gap": 0.0,
+     "nodes": 39,
+     "lp_relaxation": -126.00000000000006
+    }
+   },
+   {
+    "n": 8,
+    "k": 7,
+    "loss_sum": "1/14",
+    "value_per_deal": "-25/392",
+    "guarantee_sum_times_k2": "-175",
+    "bet": [
+     "1/7",
+     "4/7",
+     "0",
+     "0",
+     "0",
+     "5/7",
+     "1",
+     "3/7"
+    ],
+    "call": [
+     "0",
+     "0",
+     "3/7",
+     "2/7",
+     "1",
+     "1",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -174.99999999999997,
+     "seconds": 0.593,
+     "dual_bound": -174.99999999999997,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -171.50000000000102
+    }
+   },
+   {
+    "n": 8,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-1/16",
+    "guarantee_sum_times_k2": "-224",
+    "bet": [
+     "1/8",
+     "5/8",
+     "0",
+     "0",
+     "0",
+     "5/8",
+     "7/8",
+     "3/4"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/2",
+     "1/4",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -224.0,
+     "seconds": 0.352,
+     "dual_bound": -224.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -224.00000000000014
+    }
+   },
+   {
+    "n": 8,
+    "k": 9,
+    "loss_sum": "1/18",
+    "value_per_deal": "-4/63",
+    "guarantee_sum_times_k2": "-288",
+    "bet": [
+     "2/3",
+     "1/9",
+     "0",
+     "0",
+     "0",
+     "7/9",
+     "7/9",
+     "7/9"
+    ],
+    "call": [
+     "0",
+     "0",
+     "2/3",
+     "1/9",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -287.99999999999505,
+     "seconds": 1.432,
+     "dual_bound": -287.99999999999505,
+     "gap": 0.0,
+     "nodes": 210,
+     "lp_relaxation": -283.50000000001575
+    }
+   },
+   {
+    "n": 8,
+    "k": 10,
+    "loss_sum": "1/10",
+    "value_per_deal": "-9/140",
+    "guarantee_sum_times_k2": "-360",
+    "bet": [
+     "3/10",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "9/10",
+     "1",
+     "1/2"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/2",
+     "3/10",
+     "1",
+     "1",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -360.0,
+     "seconds": 3.287,
+     "dual_bound": -360.0,
+     "gap": 0.0,
+     "nodes": 823,
+     "lp_relaxation": -349.9999999999991
+    }
+   },
+   {
+    "n": 8,
+    "k": 11,
+    "loss_sum": "1/22",
+    "value_per_deal": "-39/616",
+    "guarantee_sum_times_k2": "-429",
+    "bet": [
+     "0",
+     "8/11",
+     "0",
+     "0",
+     "0",
+     "1",
+     "9/11",
+     "4/11"
+    ],
+    "call": [
+     "0",
+     "0",
+     "3/11",
+     "5/11",
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -428.9999999999941,
+     "seconds": 2.361,
+     "dual_bound": -428.9999999999941,
+     "gap": 0.0,
+     "nodes": 226,
+     "lp_relaxation": -423.4999999999567
+    }
+   },
+   {
+    "n": 8,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-1/16",
+    "guarantee_sum_times_k2": "-504",
+    "bet": [
+     "1/12",
+     "2/3",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1/4"
+    ],
+    "call": [
+     "0",
+     "0",
+     "1/4",
+     "1/2",
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -503.99999999999983,
+     "seconds": 2.177,
+     "dual_bound": -503.99999999999983,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -503.9999999999999
+    }
+   },
+   {
+    "n": 8,
+    "k": 13,
+    "loss_sum": "1/26",
+    "value_per_deal": "-23/364",
+    "guarantee_sum_times_k2": "-598",
+    "bet": [
+     "9/13",
+     "1/13",
+     "0",
+     "0",
+     "0",
+     "5/13",
+     "12/13",
+     "1"
+    ],
+    "call": [
+     "0",
+     "0",
+     "7/13",
+     "3/13",
+     "1",
+     "1",
+     "1",
+     "0"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -597.9999999636798,
+     "seconds": 4.018,
+     "dual_bound": -597.9999999636798,
+     "gap": 0.0,
+     "nodes": 1673,
+     "lp_relaxation": -591.4999999999982
+    }
+   },
+   {
+    "n": 8,
+    "k": 14,
+    "loss_sum": "1/14",
+    "value_per_deal": "-25/392",
+    "guarantee_sum_times_k2": "-700",
+    "bet": [
+     "9/14",
+     "1/7",
+     "0",
+     "0",
+     "1/14",
+     "6/7",
+     "9/14",
+     "11/14"
+    ],
+    "call": [
+     "0",
+     "0",
+     "4/7",
+     "3/14",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -699.9999997760151,
+     "seconds": 5.608,
+     "dual_bound": -699.9999997760151,
+     "gap": 0.0,
+     "nodes": 893,
+     "lp_relaxation": -686.0
+    }
+   },
+   {
+    "n": 8,
+    "k": 15,
+    "loss_sum": "1/30",
+    "value_per_deal": "-53/840",
+    "guarantee_sum_times_k2": "-795",
+    "bet": [
+     "0",
+     "11/15",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1/5"
+    ],
+    "call": [
+     "0",
+     "0",
+     "7/15",
+     "4/15",
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -795.0000000435157,
+     "seconds": 6.817,
+     "dual_bound": -795.0000000435157,
+     "gap": 0.0,
+     "nodes": 326,
+     "lp_relaxation": -787.4999999999992
+    }
+   },
+   {
+    "n": 8,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-1/16",
+    "guarantee_sum_times_k2": "-896",
+    "bet": [
+     "1/16",
+     "11/16",
+     "0",
+     "0",
+     "0",
+     "15/16",
+     "5/16",
+     "1"
+    ],
+    "call": [
+     "0",
+     "0",
+     "7/16",
+     "5/16",
+     "1",
+     "1",
+     "1",
+     "0"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -896.0,
+     "seconds": 7.253,
+     "dual_bound": -896.0,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -896.0000000000002
+    }
+   }
+  ],
+  "c": [
+   {
+    "n": 4,
+    "k": 2,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.006,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 3,
+    "loss_sum": "1/6",
+    "value_per_deal": "-1/36",
+    "call": [
+     "0",
+     "1/3",
+     "2/3",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/3",
+     "0",
+     "0",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.3333333333333332,
+     "seconds": 0.006,
+     "dual_bound": -0.3333333333333334,
+     "gap": 6.661338147750942e-16,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "1/4",
+     "3/4",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.004,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 5,
+    "loss_sum": "1/10",
+    "value_per_deal": "-1/30",
+    "call": [
+     "0",
+     "2/5",
+     "3/5",
+     "1"
+    ],
+    "bet_after_check": [
+     "2/5",
+     "0",
+     "3/5",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.4,
+     "seconds": 0.004,
+     "dual_bound": -0.4000000000000001,
+     "gap": 1.3877787807814457e-16,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 6,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.004,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 7,
+    "loss_sum": "1/14",
+    "value_per_deal": "-1/28",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "3/7",
+     "0",
+     "4/7",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.42857142857142866,
+     "seconds": 0.005,
+     "dual_bound": -0.5,
+     "gap": 0.16666666666666644,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.005,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 9,
+    "loss_sum": "1/18",
+    "value_per_deal": "-1/27",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "4/9",
+     "0",
+     "5/9",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.4444444444444444,
+     "seconds": 0.002,
+     "dual_bound": -0.4444444444444444,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 10,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.001,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 11,
+    "loss_sum": "1/22",
+    "value_per_deal": "-5/132",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "5/11",
+     "0",
+     "6/11",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.45454545454545464,
+     "seconds": 0.001,
+     "dual_bound": -0.5,
+     "gap": 0.09999999999999977,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.004,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 13,
+    "loss_sum": "1/26",
+    "value_per_deal": "-1/26",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "6/13",
+     "0",
+     "7/13",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.46153846153846156,
+     "seconds": 0.002,
+     "dual_bound": -0.46153846153846156,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 14,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.001,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 15,
+    "loss_sum": "1/30",
+    "value_per_deal": "-7/180",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "7/15",
+     "0",
+     "8/15",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.4666666666666667,
+     "seconds": 0.004,
+     "dual_bound": -0.4666666666666667,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.004,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 17,
+    "loss_sum": "1/34",
+    "value_per_deal": "-2/51",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "8/17",
+     "0",
+     "9/17",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.47058823529411764,
+     "seconds": 0.005,
+     "dual_bound": -0.47058823529411764,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 18,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.001,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 19,
+    "loss_sum": "1/38",
+    "value_per_deal": "-3/76",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "9/19",
+     "0",
+     "10/19",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.4736842105263159,
+     "seconds": 0.002,
+     "dual_bound": -0.5,
+     "gap": 0.055555555555555365,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 20,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.001,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 21,
+    "loss_sum": "1/42",
+    "value_per_deal": "-5/126",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "10/21",
+     "0",
+     "11/21",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.47619047619047616,
+     "seconds": 0.002,
+     "dual_bound": -0.47619047619047616,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 22,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.005,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 23,
+    "loss_sum": "1/46",
+    "value_per_deal": "-11/276",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "11/23",
+     "0",
+     "12/23",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.4782608695652174,
+     "seconds": 0.002,
+     "dual_bound": -0.4782608695652174,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 24,
+    "loss_sum": "0",
+    "value_per_deal": "-1/24",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.5,
+     "seconds": 0.004,
+     "dual_bound": -0.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 4,
+    "k": 25,
+    "loss_sum": "1/50",
+    "value_per_deal": "-1/25",
+    "call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "12/25",
+     "0",
+     "13/25",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -0.48,
+     "seconds": 0.002,
+     "dual_bound": -0.48,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -0.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 2,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.008,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 3,
+    "loss_sum": "5/6",
+    "value_per_deal": "-7/135",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "2/3",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/3",
+     "0",
+     "0",
+     "0",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -4.666666666666667,
+     "seconds": 0.012,
+     "dual_bound": -4.680555555555546,
+     "gap": 0.002976190476188277,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/4",
+     "0",
+     "3/4",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.005,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 5,
+    "loss_sum": "1/2",
+    "value_per_deal": "-1/18",
+    "call": [
+     "0",
+     "0",
+     "2/5",
+     "0",
+     "3/5",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "2/5",
+     "0",
+     "0",
+     "0",
+     "3/5",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.000000000000001,
+     "seconds": 0.026,
+     "dual_bound": -5.099999999999998,
+     "gap": 0.019999999999999393,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 6,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "1/2",
+     "1/6",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.003,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 7,
+    "loss_sum": "5/14",
+    "value_per_deal": "-2/35",
+    "call": [
+     "0",
+     "0",
+     "2/7",
+     "0",
+     "5/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "3/7",
+     "0",
+     "0",
+     "0",
+     "4/7",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.142857142857142,
+     "seconds": 0.009,
+     "dual_bound": -5.142857142857143,
+     "gap": 1.727013593861355e-16,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/4",
+     "0",
+     "3/4",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.005,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.500000000000001
+    }
+   },
+   {
+    "n": 10,
+    "k": 9,
+    "loss_sum": "5/18",
+    "value_per_deal": "-47/810",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "0",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "4/9",
+     "0",
+     "0",
+     "0",
+     "5/9",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.222222222222223,
+     "seconds": 0.017,
+     "dual_bound": -5.222222222222223,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.499999999999998
+    }
+   },
+   {
+    "n": 10,
+    "k": 10,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "3/10",
+     "0",
+     "7/10",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 11,
+    "loss_sum": "5/22",
+    "value_per_deal": "-29/495",
+    "call": [
+     "0",
+     "0",
+     "4/11",
+     "0",
+     "7/11",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "5/11",
+     "0",
+     "0",
+     "0",
+     "6/11",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.272727272727273,
+     "seconds": 0.009,
+     "dual_bound": -5.318181818181788,
+     "gap": 0.008620689655166594,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "1/2",
+     "1/6",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 13,
+    "loss_sum": "5/26",
+    "value_per_deal": "-23/390",
+    "call": [
+     "0",
+     "0",
+     "4/13",
+     "8/13",
+     "1/13",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "6/13",
+     "0",
+     "0",
+     "0",
+     "5/13",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.3076923076922835,
+     "seconds": 0.006,
+     "dual_bound": -5.3076923076922835,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 14,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "3/14",
+     "5/7",
+     "1/14",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.008,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 15,
+    "loss_sum": "1/6",
+    "value_per_deal": "-8/135",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "8/15",
+     "2/15",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "7/15",
+     "0",
+     "0",
+     "0",
+     "8/15",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.333333333333334,
+     "seconds": 0.017,
+     "dual_bound": -5.333333333333334,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.500000000000002
+    }
+   },
+   {
+    "n": 10,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "5/16",
+     "0",
+     "11/16",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.499999999999999
+    }
+   },
+   {
+    "n": 10,
+    "k": 17,
+    "loss_sum": "5/34",
+    "value_per_deal": "-91/1530",
+    "call": [
+     "0",
+     "0",
+     "6/17",
+     "0",
+     "11/17",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "8/17",
+     "0",
+     "0",
+     "0",
+     "8/17",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.352941176470617,
+     "seconds": 0.016,
+     "dual_bound": -5.352941176470617,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.500000000000001
+    }
+   },
+   {
+    "n": 10,
+    "k": 18,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "0",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.500000000000001,
+     "seconds": 0.003,
+     "dual_bound": -5.500000000000001,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.499999999999998
+    }
+   },
+   {
+    "n": 10,
+    "k": 19,
+    "loss_sum": "5/38",
+    "value_per_deal": "-17/285",
+    "call": [
+     "0",
+     "0",
+     "6/19",
+     "11/19",
+     "2/19",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "9/19",
+     "0",
+     "0",
+     "0",
+     "9/19",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.36842105263158,
+     "seconds": 0.01,
+     "dual_bound": -5.36842105263158,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.499999999999999
+    }
+   },
+   {
+    "n": 10,
+    "k": 20,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "3/10",
+     "0",
+     "7/10",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.499999999999999
+    }
+   },
+   {
+    "n": 10,
+    "k": 21,
+    "loss_sum": "5/42",
+    "value_per_deal": "-113/1890",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "4/7",
+     "2/21",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "10/21",
+     "0",
+     "0",
+     "0",
+     "11/21",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.380952380952381,
+     "seconds": 0.021,
+     "dual_bound": -5.380952380952381,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.500000000000001
+    }
+   },
+   {
+    "n": 10,
+    "k": 22,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "7/22",
+     "0",
+     "15/22",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 23,
+    "loss_sum": "5/46",
+    "value_per_deal": "-62/1035",
+    "call": [
+     "0",
+     "0",
+     "8/23",
+     "12/23",
+     "3/23",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "11/23",
+     "0",
+     "0",
+     "0",
+     "11/23",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.391304347826093,
+     "seconds": 0.016,
+     "dual_bound": -5.391304347826093,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 10,
+    "k": 24,
+    "loss_sum": "0",
+    "value_per_deal": "-11/180",
+    "call": [
+     "0",
+     "0",
+     "1/3",
+     "13/24",
+     "1/8",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.5,
+     "seconds": 0.004,
+     "dual_bound": -5.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.500000000000001
+    }
+   },
+   {
+    "n": 10,
+    "k": 25,
+    "loss_sum": "1/10",
+    "value_per_deal": "-3/50",
+    "call": [
+     "0",
+     "0",
+     "7/25",
+     "16/25",
+     "2/25",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "12/25",
+     "0",
+     "0",
+     "0",
+     "11/25",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -5.4,
+     "seconds": 0.01,
+     "dual_bound": -5.4,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -5.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 2,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.004,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 3,
+    "loss_sum": "3/2",
+    "value_per_deal": "-13/240",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1/3",
+     "2/3",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -12.999999999999998,
+     "seconds": 0.014,
+     "dual_bound": -13.08333333333331,
+     "gap": 0.006410256410254817,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.004,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 5,
+    "loss_sum": "9/10",
+    "value_per_deal": "-17/300",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "2/5",
+     "1",
+     "0",
+     "3/5",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "2/5",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/5",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -13.600000000000005,
+     "seconds": 0.013,
+     "dual_bound": -13.611111111111132,
+     "gap": 0.00081699346405346,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 6,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 7,
+    "loss_sum": "9/14",
+    "value_per_deal": "-97/1680",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "2/7",
+     "5/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "3/7",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -13.857142857142858,
+     "seconds": 0.02,
+     "dual_bound": -13.868373111955071,
+     "gap": 0.0008104307596442661,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 9,
+    "loss_sum": "1/2",
+    "value_per_deal": "-7/120",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "4/9",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "4/9",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.000000000000034,
+     "seconds": 0.052,
+     "dual_bound": -14.055555555555449,
+     "gap": 0.0039682539682439205,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 10,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 11,
+    "loss_sum": "9/22",
+    "value_per_deal": "-31/528",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1/11",
+     "10/11",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "5/11",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "6/11",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.090909090909483,
+     "seconds": 0.04,
+     "dual_bound": -14.122895622896015,
+     "gap": 0.0022700119474313037,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 13,
+    "loss_sum": "9/26",
+    "value_per_deal": "-23/390",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "6/13",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "7/13",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.153846153846269,
+     "seconds": 0.101,
+     "dual_bound": -14.186471480669569,
+     "gap": 0.0023050502646896785,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 14,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.004,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 15,
+    "loss_sum": "3/10",
+    "value_per_deal": "-71/1200",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1/3",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "7/15",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "8/15",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.200000000000001,
+     "seconds": 0.018,
+     "dual_bound": -14.231111111111012,
+     "gap": 0.0021909233176768427,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.004,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 17,
+    "loss_sum": "9/34",
+    "value_per_deal": "-121/2040",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "11/17",
+     "14/17",
+     "9/17",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "8/17",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "7/17",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.235294117647067,
+     "seconds": 0.022,
+     "dual_bound": -14.243833955215937,
+     "gap": 0.0005999059449206274,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 18,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 19,
+    "loss_sum": "9/38",
+    "value_per_deal": "-271/4560",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "9/19",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "9/19",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.263157894736842,
+     "seconds": 0.014,
+     "dual_bound": -14.28421052631551,
+     "gap": 0.0014760147601279908,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 20,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.004,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 21,
+    "loss_sum": "3/14",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "1/21",
+     "20/21",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "10/21",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.285714285714338,
+     "seconds": 0.015,
+     "dual_bound": -14.307219662058365,
+     "gap": 0.0015053763440819113,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 22,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 23,
+    "loss_sum": "9/46",
+    "value_per_deal": "-329/5520",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "8/23",
+     "15/23",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "11/23",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "10/23",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.304347826087174,
+     "seconds": 0.023,
+     "dual_bound": -14.311784377624067,
+     "gap": 0.0005198805025791255,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 24,
+    "loss_sum": "0",
+    "value_per_deal": "-29/480",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.5,
+     "seconds": 0.003,
+     "dual_bound": -14.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 16,
+    "k": 25,
+    "loss_sum": "9/50",
+    "value_per_deal": "-179/3000",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "12/25",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "11/25",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -14.320000000000071,
+     "seconds": 0.026,
+     "dual_bound": -14.338379513014033,
+     "gap": 0.0012834855456676931,
+     "nodes": 1,
+     "lp_relaxation": -14.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 2,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.004,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 3,
+    "loss_sum": "13/6",
+    "value_per_deal": "-38/693",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "2/3",
+     "0",
+     "1/3",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -25.333333333333382,
+     "seconds": 0.15,
+     "dual_bound": -25.474310252931055,
+     "gap": 0.005564878405171288,
+     "nodes": 3,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 4,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.004,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.500000000000004
+    }
+   },
+   {
+    "n": 22,
+    "k": 5,
+    "loss_sum": "13/10",
+    "value_per_deal": "-131/2310",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "2/5",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/5",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -26.200000000000028,
+     "seconds": 0.095,
+     "dual_bound": -26.200000000000028,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.500000000000004
+    }
+   },
+   {
+    "n": 22,
+    "k": 6,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 7,
+    "loss_sum": "13/14",
+    "value_per_deal": "-31/539",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1/7",
+     "6/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "3/7",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -26.571428571428715,
+     "seconds": 0.153,
+     "dual_bound": -26.63938037065349,
+     "gap": 0.0025573257772765028,
+     "nodes": 1,
+     "lp_relaxation": -27.499999999999993
+    }
+   },
+   {
+    "n": 22,
+    "k": 8,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.004,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 9,
+    "loss_sum": "13/18",
+    "value_per_deal": "-241/4158",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1/3",
+     "0",
+     "0",
+     "2/3",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "4/9",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "4/9",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -26.77777777777795,
+     "seconds": 0.093,
+     "dual_bound": -26.805555555551624,
+     "gap": 0.0010373443981870334,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 10,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.004,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 11,
+    "loss_sum": "13/22",
+    "value_per_deal": "-148/2541",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1/11",
+     "0",
+     "0",
+     "10/11",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "5/11",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "5/11",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -26.90909090909327,
+     "seconds": 0.163,
+     "dual_bound": -26.9536407275941,
+     "gap": 0.0016555675794225812,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 12,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 13,
+    "loss_sum": "1/2",
+    "value_per_deal": "-9/154",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "4/13",
+     "2/13",
+     "0",
+     "1",
+     "1",
+     "0",
+     "7/13",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "6/13",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "6/13",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.000000000000153,
+     "seconds": 0.161,
+     "dual_bound": -27.035210071053054,
+     "gap": 0.0013040767056630121,
+     "nodes": 1,
+     "lp_relaxation": -27.500000000000014
+    }
+   },
+   {
+    "n": 22,
+    "k": 14,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 15,
+    "loss_sum": "13/30",
+    "value_per_deal": "-29/495",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1/3",
+     "0",
+     "2/3",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "7/15",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "8/15",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.066666666667167,
+     "seconds": 0.184,
+     "dual_bound": -27.096296296296853,
+     "gap": 0.001094690749865196,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 16,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.499999999999993
+    }
+   },
+   {
+    "n": 22,
+    "k": 17,
+    "loss_sum": "13/34",
+    "value_per_deal": "-461/7854",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "8/17",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "8/17",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.117647058823906,
+     "seconds": 0.247,
+     "dual_bound": -27.144961937829933,
+     "gap": 0.001007273195450027,
+     "nodes": 1,
+     "lp_relaxation": -27.49999999999999
+    }
+   },
+   {
+    "n": 22,
+    "k": 18,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 19,
+    "loss_sum": "13/38",
+    "value_per_deal": "-86/1463",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "9/19",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "9/19",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.15789473684263,
+     "seconds": 0.163,
+     "dual_bound": -27.17862488712666,
+     "gap": 0.000763319487202674,
+     "nodes": 1,
+     "lp_relaxation": -27.500000000000007
+    }
+   },
+   {
+    "n": 22,
+    "k": 20,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.500000000000014
+    }
+   },
+   {
+    "n": 22,
+    "k": 21,
+    "loss_sum": "13/42",
+    "value_per_deal": "-571/9702",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "10/21",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3/7",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.19047619047627,
+     "seconds": 0.183,
+     "dual_bound": -27.210479063417974,
+     "gap": 0.0007356573236002751,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 22,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 23,
+    "loss_sum": "13/46",
+    "value_per_deal": "-313/5313",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "11/23",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "12/23",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.217391304348347,
+     "seconds": 0.255,
+     "dual_bound": -27.2299167945466,
+     "gap": 0.0004602017165492472,
+     "nodes": 3,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 24,
+    "loss_sum": "0",
+    "value_per_deal": "-5/84",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "1/2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.5,
+     "seconds": 0.005,
+     "dual_bound": -27.5,
+     "gap": 0.0,
+     "nodes": 1,
+     "lp_relaxation": -27.5
+    }
+   },
+   {
+    "n": 22,
+    "k": 25,
+    "loss_sum": "13/50",
+    "value_per_deal": "-227/3850",
+    "call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "bet_after_check": [
+     "1",
+     "1",
+     "1",
+     "12/25",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "12/25",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "solver": {
+     "status": "Optimal",
+     "objective": -27.24000000000004,
+     "seconds": 0.185,
+     "dual_bound": -27.253333333323305,
+     "gap": 0.0004894762600316981,
+     "nodes": 9,
+     "lp_relaxation": -27.499999999999982
+    }
+   }
+  ]
+ },
+ "highspy_version": "1.16.1",
+ "certificate_a": {
+  "identity_checked_k": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dominance_checked_k": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "maxima": [
+   [
+    1,
+    -1,
+    "2/3"
+   ],
+   [
+    2,
+    -2,
+    "1/6"
+   ],
+   [
+    3,
+    -3,
+    "0"
+   ],
+   [
+    4,
+    -7,
+    "5/48"
+   ],
+   [
+    5,
+    -10,
+    "1/15"
+   ],
+   [
+    6,
+    -12,
+    "0"
+   ],
+   [
+    7,
+    -19,
+    "8/147"
+   ],
+   [
+    8,
+    -24,
+    "1/24"
+   ],
+   [
+    9,
+    -27,
+    "0"
+   ],
+   [
+    10,
+    -37,
+    "11/300"
+   ],
+   [
+    11,
+    -44,
+    "1/33"
+   ],
+   [
+    12,
+    -48,
+    "0"
+   ],
+   [
+    13,
+    -61,
+    "14/507"
+   ],
+   [
+    14,
+    -70,
+    "1/42"
+   ],
+   [
+    15,
+    -75,
+    "0"
+   ],
+   [
+    16,
+    -91,
+    "17/768"
+   ],
+   [
+    17,
+    -102,
+    "1/51"
+   ],
+   [
+    18,
+    -108,
+    "0"
+   ],
+   [
+    19,
+    -127,
+    "20/1083"
+   ],
+   [
+    20,
+    -140,
+    "1/60"
+   ],
+   [
+    21,
+    -147,
+    "0"
+   ],
+   [
+    22,
+    -169,
+    "23/1452"
+   ],
+   [
+    23,
+    -184,
+    "1/69"
+   ],
+   [
+    24,
+    -192,
+    "0"
+   ],
+   [
+    25,
+    -217,
+    "26/1875"
+   ],
+   [
+    26,
+    -234,
+    "1/78"
+   ],
+   [
+    27,
+    -243,
+    "0"
+   ],
+   [
+    28,
+    -271,
+    "29/2352"
+   ],
+   [
+    29,
+    -290,
+    "1/87"
+   ],
+   [
+    30,
+    -300,
+    "0"
+   ]
+  ]
+ },
+ "certificate_b": {
+  "8": [
+   {
+    "name": "b <= 3/4 side",
+    "second_player_call": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "second_player_bet_after_check": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "penalties": {
+     "1B": "-2",
+     "2B": "-2"
+    },
+    "E": "-5",
+    "N": "-7/2",
+    "gives": "G <= N - 2(3/4 - b), b = B(1) + B(2)"
+   },
+   {
+    "name": "b >= 3/4 side",
+    "second_player_call": [
+     "0",
+     "0",
+     "1",
+     "1/3",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "second_player_bet_after_check": [
+     "1",
+     "1/3",
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "penalties": {
+     "1B": "2",
+     "2B": "2"
+    },
+    "E": "-2",
+    "N": "-7/2",
+    "gives": "G <= N - 2(b - 3/4), b = B(1) + B(2)"
+   }
+  ],
+  "4": [
+   {
+    "name": "B(1) >= 1/4 side",
+    "second_player_call": [
+     "0",
+     "2/3",
+     "1",
+     "1"
+    ],
+    "second_player_bet_after_check": [
+     "2/3",
+     "0",
+     "1",
+     "1"
+    ],
+    "penalties": {
+     "1B": "2"
+    },
+    "E": "0",
+    "N": "-1/2",
+    "gives": "G <= N - 2(B(1) - 1/4)"
+   },
+   {
+    "name": "B(1) <= 1/4 side",
+    "second_player_call": [
+     "0",
+     "1/9",
+     "2/9",
+     "1"
+    ],
+    "second_player_bet_after_check": [
+     "1/3",
+     "0",
+     "0",
+     "1"
+    ],
+    "penalties": {
+     "1B": "-2",
+     "2B": "-1"
+    },
+    "E": "-1",
+    "N": "-1/2",
+    "gives": "G <= N - 2(1/4 - B(1)) + B(2)"
+   },
+   {
+    "name": "card 2 bets",
+    "second_player_call": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "second_player_bet_after_check": [
+     "1/2",
+     "0",
+     "1/2",
+     "1"
+    ],
+    "penalties": {
+     "2B": "1"
+    },
+    "E": "-1/2",
+    "N": "-1/2",
+    "gives": "G <= N - B(2)"
+   }
+  ]
+ },
+ "certificate_c": {
+  "4": {
+   "j": 0,
+   "d1": 1,
+   "d2": 3,
+   "h": "1/2",
+   "N": "-1/2",
+   "needed": 1,
+   "leaves": [
+    {
+     "p": 1,
+     "constraints": [
+      "T_1 >= 1/2 + delta"
+     ],
+     "multipliers": [
+      "3"
+     ],
+     "sum_multipliers": "3",
+     "first_player_bet": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-1/2"
+    },
+    {
+     "p": 2,
+     "constraints": [
+      "T_1 <= 1/2 - delta",
+      "T_2 >= 1/2 + delta"
+     ],
+     "multipliers": [
+      "2",
+      "1"
+     ],
+     "sum_multipliers": "3",
+     "first_player_bet": [
+      "1/3",
+      "0",
+      "0",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "1",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-1/2"
+    },
+    {
+     "p": 3,
+     "constraints": [
+      "T_2 <= 1/2 - delta"
+     ],
+     "multipliers": [
+      "1"
+     ],
+     "sum_multipliers": "1",
+     "first_player_bet": [
+      "1/3",
+      "0",
+      "0",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "1",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-1/2"
+    }
+   ]
+  },
+  "10": {
+   "j": 1,
+   "d1": 2,
+   "d2": 6,
+   "h": "3/2",
+   "N": "-11/2",
+   "needed": 5,
+   "leaves": [
+    {
+     "p": 2,
+     "constraints": [
+      "T_2 >= 3/2 + delta"
+     ],
+     "multipliers": [
+      "7"
+     ],
+     "sum_multipliers": "7",
+     "first_player_bet": [
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "2/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-11/2"
+    },
+    {
+     "p": 3,
+     "constraints": [
+      "T_2 <= 3/2 - delta",
+      "T_3 >= 3/2 + delta"
+     ],
+     "multipliers": [
+      "2",
+      "5"
+     ],
+     "sum_multipliers": "7",
+     "first_player_bet": [
+      "0",
+      "2/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "1/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-11/2"
+    },
+    {
+     "p": 4,
+     "constraints": [
+      "T_3 <= 3/2 - delta",
+      "T_4 >= 3/2 + delta"
+     ],
+     "multipliers": [
+      "4",
+      "3"
+     ],
+     "sum_multipliers": "7",
+     "first_player_bet": [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-11/2"
+    },
+    {
+     "p": 5,
+     "constraints": [
+      "T_4 <= 3/2 - delta",
+      "T_5 >= 3/2 + delta"
+     ],
+     "multipliers": [
+      "6",
+      "1"
+     ],
+     "sum_multipliers": "7",
+     "first_player_bet": [
+      "1/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-11/2"
+    },
+    {
+     "p": 6,
+     "constraints": [
+      "T_5 <= 3/2 - delta"
+     ],
+     "multipliers": [
+      "5"
+     ],
+     "sum_multipliers": "5",
+     "first_player_bet": [
+      "1/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-11/2"
+    }
+   ]
+  },
+  "16": {
+   "j": 2,
+   "d1": 3,
+   "d2": 9,
+   "h": "5/2",
+   "N": "-29/2",
+   "needed": 9,
+   "leaves": [
+    {
+     "p": 3,
+     "constraints": [
+      "T_3 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "11"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "0",
+      "0",
+      "2/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "1",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 4,
+     "constraints": [
+      "T_3 <= 5/2 - delta",
+      "T_4 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "2",
+      "9"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 5,
+     "constraints": [
+      "T_4 <= 5/2 - delta",
+      "T_5 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "4",
+      "7"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "0",
+      "1/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "2/3",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 6,
+     "constraints": [
+      "T_5 <= 5/2 - delta",
+      "T_6 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "6",
+      "5"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "0",
+      "2/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "1/3",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 7,
+     "constraints": [
+      "T_6 <= 5/2 - delta",
+      "T_7 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "8",
+      "3"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 8,
+     "constraints": [
+      "T_7 <= 5/2 - delta",
+      "T_8 >= 5/2 + delta"
+     ],
+     "multipliers": [
+      "10",
+      "1"
+     ],
+     "sum_multipliers": "11",
+     "first_player_bet": [
+      "1/3",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    },
+    {
+     "p": 9,
+     "constraints": [
+      "T_8 <= 5/2 - delta"
+     ],
+     "multipliers": [
+      "9"
+     ],
+     "sum_multipliers": "9",
+     "first_player_bet": [
+      "1/3",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-29/2"
+    }
+   ]
+  },
+  "22": {
+   "j": 3,
+   "d1": 4,
+   "d2": 12,
+   "h": "7/2",
+   "N": "-55/2",
+   "needed": 13,
+   "leaves": [
+    {
+     "p": 4,
+     "constraints": [
+      "T_4 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "15"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_fold": [
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 5,
+     "constraints": [
+      "T_4 <= 7/2 - delta",
+      "T_5 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "2",
+      "13"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1/3",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "2/3",
+      "1",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 6,
+     "constraints": [
+      "T_5 <= 7/2 - delta",
+      "T_6 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "4",
+      "11"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "2/3",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "1/3",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 7,
+     "constraints": [
+      "T_6 <= 7/2 - delta",
+      "T_7 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "6",
+      "9"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 8,
+     "constraints": [
+      "T_7 <= 7/2 - delta",
+      "T_8 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "8",
+      "7"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1",
+      "0",
+      "1",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "1",
+      "0",
+      "2/3",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 9,
+     "constraints": [
+      "T_8 <= 7/2 - delta",
+      "T_9 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "10",
+      "5"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1",
+      "2/3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "1/3",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 10,
+     "constraints": [
+      "T_9 <= 7/2 - delta",
+      "T_10 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "12",
+      "3"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 11,
+     "constraints": [
+      "T_10 <= 7/2 - delta",
+      "T_11 >= 7/2 + delta"
+     ],
+     "multipliers": [
+      "14",
+      "1"
+     ],
+     "sum_multipliers": "15",
+     "first_player_bet": [
+      "1",
+      "1",
+      "1",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "0",
+      "0",
+      "2/3",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    },
+    {
+     "p": 12,
+     "constraints": [
+      "T_11 <= 7/2 - delta"
+     ],
+     "multipliers": [
+      "13"
+     ],
+     "sum_multipliers": "13",
+     "first_player_bet": [
+      "1",
+      "1",
+      "1",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "first_player_check_call": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "first_player_check_fold": [
+      "0",
+      "0",
+      "0",
+      "2/3",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "min_over_box": "-55/2"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "n": 7,
+ "N": "-3",
+ "best_replies": {
+  "1": [
+   "B",
+   "F"
+  ],
+  "2": [
+   "B",
+   "F",
+   "K"
+  ],
+  "3": [
+   "F",
+   "K"
+  ],
+  "4": [
+   "F",
+   "K"
+  ],
+  "5": [
+   "B",
+   "K"
+  ],
+  "6": [
+   "B",
+   "K"
+  ],
+  "7": [
+   "B",
+   "K"
+  ]
+ },
+ "options_per_card": {
+  "1": 4,
+  "2": 13,
+  "3": 4,
+  "4": 4,
+  "5": 4,
+  "6": 4,
+  "7": 4
+ },
+ "counts": {
+  "coin_strategies": 53248,
+  "optimal_at_half": 880,
+  "optimal_at_third_and_two_thirds": 10,
+  "extend_below_third": 1,
+  "extend_above_two_thirds": 1,
+  "extend_both": 0,
+  "optimal_on_grid_of_band": 10
+ },
+ "optimal_at_third_and_two_thirds": [
+  {
+   "strategy": [
+    "1: bet p, call 0",
+    "2: bet 0, call 0",
+    "3: bet 0, call 1",
+    "4: bet 0, call p",
+    "5: bet p, call 1",
+    "6: bet p, call 1",
+    "7: bet p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet p, call 0",
+    "2: bet 0, call 0",
+    "3: bet 0, call p",
+    "4: bet 0, call 1",
+    "5: bet p, call 1",
+    "6: bet p, call 1",
+    "7: bet p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": true
+  },
+  {
+   "strategy": [
+    "1: bet p, call 0",
+    "2: bet 0, call p",
+    "3: bet 0, call 0",
+    "4: bet 0, call 1",
+    "5: bet p, call 1",
+    "6: bet p, call 1",
+    "7: bet p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet p, call 0",
+    "2: bet 0, call p",
+    "3: bet 0, call 1-p",
+    "4: bet 0, call p",
+    "5: bet p, call 1",
+    "6: bet p, call 1",
+    "7: bet p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet p, call 0",
+    "2: bet 0, call 1-p",
+    "3: bet 0, call p",
+    "4: bet 0, call p",
+    "5: bet p, call 1",
+    "6: bet p, call 1",
+    "7: bet p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet 1-p, call 0",
+    "2: bet 0, call 0",
+    "3: bet 0, call 1",
+    "4: bet 0, call 1-p",
+    "5: bet 1-p, call 1",
+    "6: bet 1-p, call 1",
+    "7: bet 1-p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet 1-p, call 0",
+    "2: bet 0, call 0",
+    "3: bet 0, call 1-p",
+    "4: bet 0, call 1",
+    "5: bet 1-p, call 1",
+    "6: bet 1-p, call 1",
+    "7: bet 1-p, call 1"
+   ],
+   "extends_below_third": true,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet 1-p, call 0",
+    "2: bet 0, call p",
+    "3: bet 0, call 1-p",
+    "4: bet 0, call 1-p",
+    "5: bet 1-p, call 1",
+    "6: bet 1-p, call 1",
+    "7: bet 1-p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet 1-p, call 0",
+    "2: bet 0, call 1-p",
+    "3: bet 0, call 0",
+    "4: bet 0, call 1",
+    "5: bet 1-p, call 1",
+    "6: bet 1-p, call 1",
+    "7: bet 1-p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  },
+  {
+   "strategy": [
+    "1: bet 1-p, call 0",
+    "2: bet 0, call 1-p",
+    "3: bet 0, call p",
+    "4: bet 0, call 1-p",
+    "5: bet 1-p, call 1",
+    "6: bet 1-p, call 1",
+    "7: bet 1-p, call 1"
+   ],
+   "extends_below_third": false,
+   "extends_above_two_thirds": false
+  }
+ ],
+ "widest_band": "1/6"
+}
